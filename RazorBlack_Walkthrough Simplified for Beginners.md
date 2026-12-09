@@ -3,20 +3,20 @@
 ## Attack Flow
 `###Here is the attack chain broken down into simple, step-by-step actions:###`
 
-Enumerated, found NFS port open, listed file shares, mounted it, got the .xlsx
-Made user.txt from those names
-Brute-forced the user list for AS-REP Roasting, then cracked the hash → got a password
-Brute-forced that password against the user list again → sbradley's came back as expired
-Reset sbradley's password
-Listed sbradley's share → got a .zip
-Cracked the .zip open → got ntds.dit and system.hive
-Cracked ntds.dit → got hashes
-Brute-forced the hashes against the userlist again → got lvetrova's
-Got lvetrova's Kerberoast hash, cracked it → got xyan1d3:xxx
-Accessed the system via evil-winrm
-Downloaded sam and system
-Got the administrator hash from the local SAM database
-Used that hash to gain Domain Control
+- Enumerated, found NFS port open, listed file shares, mounted it, got the `.xlsx`
+- Made `user.txt` from those names
+- Brute-forced the user list for **AS-REP Roasting**, then cracked the hash → got a password
+- Brute-forced that password against the user list again → `sbradley`'s came back as expired
+- Reset `sbradley`'s password
+- Listed `sbradley`'s share → got a `.zip`
+- Cracked the `.zip` open → got `ntds.dit` and `system.hive`
+- Cracked `ntds.dit` → got hashes
+- Brute-forced the hashes against the userlist again → got `lvetrova`'s
+- Got `lvetrova`'s Kerberoast hash, cracked it → got `xyan1d3:xxx`
+- Accessed the system via `evil-winrm`
+- Downloaded `sam` and `system`
+- Got the **administrator** hash from the local SAM database
+- Used that hash to gain **Domain Control**
 
 ## Overview
 RazorBlack is a medium Active Directory room on TryHackMe. It focuses on enumeration, credential hunting, lateral movement, and privilege escalation to fully compromise the domain.
