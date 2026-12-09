@@ -14,8 +14,6 @@ An Nmap scan was run against the target to identify open ports and services.
 nmap -Pn -A -p- -T4 10.64.145.19
 ```
 
-`[SS: nmap scan results]`
-
 Ports like 88 (Kerberos), 389 (LDAP), and 445 (SMB) confirmed the target is an Active Directory domain controller.
 
 #### 2. Discovering the Domain Name
@@ -114,7 +112,7 @@ get backup_credentials.txt
 
 Decoding it (e.g. via CyberChef's "From Base64") revealed plaintext credentials.
 
-![[Pasted image 20261209185111.png]]
+<img width="1100" height="532" alt="Pasted image 20261209185111" src="https://github.com/user-attachments/assets/7026361e-bcf2-4a49-a044-8db9b8f5ef18" />
 
 Result: **backup : backup2517860**
 
@@ -124,7 +122,7 @@ No other useful files were found in the remaining accessible shares.
 
 The backup account turned out to be a dedicated Domain Controller `backup user` with "`Replicating Directory Changes All"` privilege — meaning `it can sync all AD changes, including password hashes.
 
-<img width="1100" height="532" alt="Pasted image 20261209185111" src="https://github.com/user-attachments/assets/93321f06-30c5-4898-9fd3-a6acb4cee533" />
+<img width="1024" height="727" alt="Pasted image 20261209185120" src="https://github.com/user-attachments/assets/7f5602ec-99bc-4d4d-b412-ca7fbf9b5bcc" />
 
 Knowing this, secretsdump was used to pull every password hash this account has access to directly from the domain controller. We request syncing just by logging to backup account?
 
