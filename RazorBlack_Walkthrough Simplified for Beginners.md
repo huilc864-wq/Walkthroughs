@@ -2,7 +2,7 @@
 
 ## Attack Flow
 Here is the attack chain broken down into simple, step-by-step actions:
-Access started through an open NFS share, which led to enumerating valid usernames. Those usernames were used for an AS-REP roasting attack, which recovered a password that turned out to be reused by another account. That reused password was expired, so it was reset through a password reset abuse technique. The new credentials opened access to an SMB share containing a domain hash dump (NTDS), which was then used for pass-the-hash and kerberoasting attacks to gain further credentials. Those credentials provided WinRM access, where the SeBackupPrivilege permission was abused to extract local Administrator credentials, ultimately leading to full Administrator access on the Domain Controller.
+Enumeration found NFS open, so the share was listed and mounted, giving access to an employee .xlsx file. That file's naming pattern was used to build a user.txt list. That list was brute-forced for AS-REP roastable accounts, and the resulting hash was cracked to get a password. That password was sprayed across the user list again, showing sbradley's as expired, so it was reset. With sbradley's new credentials, their NFS/SMB share was listed, revealing a .zip, which was cracked open to reveal ntds.dit and system.hive. Those were used to dump domain hashes, which were then brute-forced against the user list again, returning a hash for lvetrova. That access was used to Kerberoast lvetrova, cracking the ticket to get xyan1d3's credentials. Those credentials gave WinRM access via evil-winrm, where sam and system were downloaded, yielding the Administrator hash from the local SAM database — which was then used to gain full Domain Control.
 
 
 ## Overview
