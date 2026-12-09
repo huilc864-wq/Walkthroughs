@@ -2,7 +2,7 @@
 
 ## Attack Flow
 Here is the attack chain broken down into simple, step-by-step actions:
-
+Access started through an open NFS share, which led to enumerating valid usernames. Those usernames were used for an AS-REP roasting attack, which recovered a password that turned out to be reused by another account. That reused password was expired, so it was reset through a password reset abuse technique. The new credentials opened access to an SMB share containing a domain hash dump (NTDS), which was then used for pass-the-hash and kerberoasting attacks to gain further credentials. Those credentials provided WinRM access, where the SeBackupPrivilege permission was abused to extract local Administrator credentials, ultimately leading to full Administrator access on the Domain Controller.
 
 
 ## Overview
