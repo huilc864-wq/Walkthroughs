@@ -1,4 +1,4 @@
-##AttackFlow
+##AttackFlow##
 
 Enumeration started with an Nmap scan confirming an Active Directory domain controller, then CrackMapExec revealed the domain name. Kerbrute validated a provided username list against that domain, and AS-REP Roasting against the valid users recovered a crackable hash. Cracking that hash gave svc-admin's password, which was used to enumerate SMB shares and pull a Base64-encoded credentials file from a backup share, revealing the backup account's password. That backup account had DCSync rights, so secretsdump was used to dump all domain hashes directly, including the Administrator's NTLM hash. That hash was used for pass-the-hash via evil-winrm, granting full Administrator access.
 
