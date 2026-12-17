@@ -60,7 +60,8 @@ The page tells a story (Kaneki, Rize, Jason). These names may become usernames o
 view-source:http://<TARGET_IP>/jasonroom.html
 ```
 
-![4](C:\Users\huilc\Downloads\4.png)
+<img width="597" height="432" alt="4" src="https://github.com/user-attachments/assets/11e1b570-5842-4307-81c0-e63fe1ad4780" />
+
 
 A hidden comment says: wear a mask to look **anonymous**, and check the **FTP room**.
 
